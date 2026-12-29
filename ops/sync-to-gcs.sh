@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 把 Git 儲存庫（含完整歷史）、網站、維運 .md、SKILL 備份到 Google Cloud Storage。
+# 把 Git 儲存庫（含完整歷史）、網站、維運 .md 備份到 Google Cloud Storage。
 # 用法：ops/sync-to-gcs.sh            （需先 gcloud auth login）
 set -euo pipefail
 PROJECT=caude-project-514509
@@ -25,8 +25,6 @@ gcloud storage cp "$TMP/$REPO.bundle" "$BUCKET/repos/$REPO/history/$REPO-$STAMP.
 # 網站檔案（不含 .git）
 gcloud storage rsync "$ROOT" "$BUCKET/projects/taitung-ride-2026" \
   --recursive --delete-unmatched-destination-objects --exclude='^\.git/'
-# SKILL
-gcloud storage rsync "$ROOT/.claude/skills" "$BUCKET/skills" --recursive
 # .md 維運文件
 gcloud storage cp "$ROOT/CLAUDE.md" "$BUCKET/docs/taitung-ride-2026/CLAUDE.md"
 
